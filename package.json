@@ -1,0 +1,39 @@
+{
+  "name": "edgelink",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run pages:dev",
+    "pages:dev": "npm run db:migrate:local && npm run build && wrangler pages dev ./dist --d1 DB=da7af47c-fba6-4fb5-a4e1-42ce1e56e68e --kv LINKS --kv SESSIONS --binding JWT_SECRET=local-development-secret-change-me --persist-to .wrangler/state/v3",
+    "db:migrate:local": "wrangler d1 migrations apply edgelink-db --local --persist-to .wrangler/state/v3 --force",
+    "db:migrate:remote": "wrangler d1 migrations apply edgelink-db --remote",
+    "build": "tsc -b && vite build",
+    "test": "node --experimental-strip-types tests/security.test.mjs",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@hello-pangea/dnd": "^18.0.1",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.22",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261125.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "drizzle-kit": "^0.31.11",
+    "oxlint": "^1.94.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "wrangler": "^4.168.0"
+  }
+}

@@ -1,0 +1,17 @@
+name = "edgelink"
+compatibility_date = "2026-11-26"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "edgelink-db"
+database_id = "da7af47c-fba6-4fb5-a4e1-42ce1e56e68e"
+migrations_dir = "./migrations"
+
+[[kv_namespaces]]
+binding = "LINKS"
+id = "20def5b92a16408ba1a556e72b666a97"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "49ebd54eb37340a9816d30e2fda8daf5"

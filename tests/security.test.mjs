@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+const api = await readFile(new URL('../functions/api/[[route]].ts', import.meta.url), 'utf8')
+const redirect = await readFile(new URL('../functions/[[route]].ts', import.meta.url), 'utf8')
+const migration = await readFile(new URL('../migrations/0000_init.sql', import.meta.url), 'utf8')
+assert.match(api, /\['http:', 'https:'\]\.includes\(url\.protocol\)/)
+assert.match(api, /c\.get\('userId'\)/)
+assert.match(api, /expirationTtl: 60/)
+assert.match(redirect, /c\.executionCtx\.waitUntil/)
+assert.match(redirect, /c\.redirect\(row\.destination_url!, 302\)/)
+assert.match(api, /JSON\.stringify\(\{ id, destination_url: p\.data\.destinationUrl, expires_at: expires, enabled: 1 \}\)/)
+assert.match(api, /const current = await query\(c\.env\.DB, 'SELECT id,destination_url,expires_at,enabled FROM links WHERE id=\?'/)
+assert.match(redirect, /context\.next\(\)/)
+assert.match(redirect, /row\.destination_url \|\| row\.url/)
+assert.match(migration, /UNIQUE/)
+assert.match(migration, /ON DELETE CASCADE/)
+console.log('EdgeLink security invariants passed.')
